@@ -1,0 +1,55 @@
+## Introduction
+React-Menu v3.0.0 is a major release that comes with a few breaking changes. This guide documents those changes and actions you might need to take. It intends to help you make a smooth migration to v3.
+
+## Update React version to 16.14.0 or higher
+React-Menu v3 is compiled using [the new JSX transform](https://reactjs.org/blog/2020/09/22/introducing-the-new-jsx-transform.html) which brings some [performance and bundle size improvements](https://github.com/reactjs/rfcs/blob/createlement-rfc/text/0000-create-element-changes.md). To support the new JSX transform, the minimal React version required is 16.14.0.
+
+## applyStatics and applyHOC were removed
+Keyboard navigation was re-implemented in v3 which makes a lot easier to create wrapping components or HOC over `MenuItem` and `SubMenu`. As as result of the new implementation, `applyStatics` and `applyHOC` are no longer needed so they were removed from the library exports.
+#### For component wrapping
+```diff
+import {
+- applyStatics,
+  MenuItem
+} from "@szhsin/react-menu";
+
+const MyMenuItem = (props) => {
+  return (
+    <div style={{ border: "2px solid" }}>
+      <MenuItem 
+-     {...props} // props forwarding or spreading is optional and no longer required
+      />
+    </div>
+  );
+};
+- applyStatics(MenuItem)(MyMenuItem);
+```
+#### For HOC
+No need to call `applyHOC` or `applyStatics`. 
+```diff
+const enhance = (WrappedComponent) => {
+  ...
+};
+- const MyMenuItem = applyHOC(enhance)(MenuItem);
++ const MyMenuItem = enhance(MenuItem);
+
+```
+
+## Specify type="radio" on radio menu items explicitly
+Menu items under a `MenuRadioGroup` had the `type` prop set to 'radio' automatically in preview versions. Staring from v3, `type="radio"` should be explicitly set for a radio menu item.
+```diff
+- <MenuItem value="red">Red</MenuItem>
++ <MenuItem value="red" type="radio">Red</MenuItem>
+```
+
+## Specify `setDownOverflow` on overflowing menu explicitly
+In preview versions, menu automatically set overflow amount down to a child `MenuGroup` which has a `takeOverflow` prop. Staring from v3, a new `setDownOverflow` prop should be specified explicitly on menu.
+```diff
+<Menu     
++ setDownOverflow
+  overflow="auto">
+  <MenuGroup takeOverflow>
+      // many menu items ...
+  </MenuGroup>
+</Menu>
+```
