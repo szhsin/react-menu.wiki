@@ -1,3 +1,7 @@
-Welcome to the react-menu wiki!
+### Welcome to the React-Menu wiki!
 
-[Migration guide from v1.x to v2](https://github.com/szhsin/react-menu/wiki/Migration-guide-from-v1.x-to-v2)
+***
+
+[Migration from v2 to v3](https://github.com/szhsin/react-menu/wiki/Migration-from-v2-to-v3)
+
+[Migration from v1 to v2](https://github.com/szhsin/react-menu/wiki/Migration-from-v1-to-v2)
