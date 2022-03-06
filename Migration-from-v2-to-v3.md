@@ -4,8 +4,8 @@ React-Menu v3.0.0 is a major release that comes with a few breaking changes. Thi
 ## Update React version to 16.14.0 or higher
 React-Menu v3 is compiled using [the new JSX transform](https://reactjs.org/blog/2020/09/22/introducing-the-new-jsx-transform.html) which brings some [performance and bundle size improvements](https://github.com/reactjs/rfcs/blob/createlement-rfc/text/0000-create-element-changes.md). To support the new JSX transform, the minimal React version required is 16.14.0.
 
-## applyStatics and applyHOC were removed
-Keyboard navigation was re-implemented in v3 which makes a lot easier to create wrapping components or HOC over `MenuItem` and `SubMenu`. As as result of the new implementation, `applyStatics` and `applyHOC` are no longer needed so they were removed from the library exports.
+## applyStatics and applyHOC removed
+Keyboard navigation was re-implemented in v3 which makes it a lot easier to create wrapping components or HOC over `MenuItem` and `SubMenu`. As as result of the new implementation, `applyStatics` and `applyHOC` are no longer needed so they were removed from the library exports.
 #### For component wrapping
 ```diff
 import {
@@ -36,7 +36,7 @@ const enhance = (WrappedComponent) => {
 ```
 
 ## Specify type="radio" on radio menu items explicitly
-Menu items under a `MenuRadioGroup` had the `type` prop set to 'radio' automatically in preview versions. Staring from v3, `type="radio"` should be explicitly set for a radio menu item.
+Menu items under a `MenuRadioGroup` had the `type` prop set to 'radio' *automatically* in preview versions. Staring from v3, `type="radio"` should be explicitly set for a radio menu item.
 ```diff
 - <MenuItem value="red">Red</MenuItem>
 + <MenuItem value="red" type="radio">Red</MenuItem>
@@ -53,3 +53,20 @@ In preview versions, menu automatically set overflow amount down to a child `Men
   </MenuGroup>
 </Menu>
 ```
+
+## useMenuState return value shape changed
+The return value of `useMenuState` hook has changed from an object to an array in v3. This makes it easier to use multiple `useMenuState` hooks for multiple menus in the same component.
+```diff
+- const { toggleMenu, ...menuProps } = useMenuState({ transition: true });
++ const [menuProps, toggleMenu] = useMenuState({ transition: true });
+
+<ControlledMenu {...menuProps} anchorRef={ref}>
+</ControlledMenu>
+```
+A complete example can be found at https://szhsin.github.io/react-menu#use-menu-state
+
+## Menu item `active` state removed
+The internal, self-managed [`active` state](https://szhsin.github.io/react-menu-v2/#hover-active) in menu items has been removed to reduce bundle size. The state doesn't offer much value in practice and can be largely replaced by the [`:active` CSS pseudo-class](https://developer.mozilla.org/en-US/docs/Web/CSS/:active).
+
+## `styles` prop removed from all components
+The [`styles` prop](https://szhsin.github.io/react-menu-v2/#styles-prop) (a superset of the plain `style` prop) in all components has been removed to reduce bundle size. The prop doesn't offer much value in practice because inline styles are discouraged for heavy customisations. The `style` prop will still exist on every component and it will be forwarded directly to internal DOM elements without any processing.
