@@ -1,4 +1,8 @@
-React-Menu [v2.0.0 release](https://github.com/szhsin/react-menu/releases/tag/v2.0.0) came with some breaking changes which might need manual intervention if you are updating from v1.x. Every decision to change has been carefully made in order to response to common community feedbacks or to improve the extendibility of public API in the long term.
+**v1 document link**: https://szhsin.github.io/react-menu-v1/
+
+***
+
+React-Menu [v2.0.0 release](https://github.com/szhsin/react-menu/releases/tag/v2.0.0) came with some breaking changes which might need manual intervention if you are updating from v1. Every decision to change has been carefully made in order to response to common community feedbacks or to improve the extendibility of public API in the long term.
 
 This guide documents those changes and actions you might need to take. It intends to help you make a smooth migration to v2.
 
