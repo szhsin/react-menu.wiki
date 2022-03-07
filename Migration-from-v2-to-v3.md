@@ -1,5 +1,7 @@
+**v2 document link**: https://szhsin.github.io/react-menu-v2/
+
 ## Introduction
-React-Menu v3.0.0 is a major release that comes with a few breaking changes. This guide documents those changes and actions you might need to take. It intends to help you make a smooth migration to v3.
+React-Menu [v3.0.0](https://github.com/szhsin/react-menu/releases/tag/v3.0.0) is a major release that comes with a few breaking changes. This guide documents those changes and actions you might need to take. It intends to help you make a smooth migration to v3.
 
 ## Update React version to 16.14.0 or higher
 React-Menu v3 is compiled using [the new JSX transform](https://reactjs.org/blog/2020/09/22/introducing-the-new-jsx-transform.html) which brings some [performance and bundle size improvements](https://github.com/reactjs/rfcs/blob/createlement-rfc/text/0000-create-element-changes.md). To support the new JSX transform, the minimal React version required is 16.14.0.
@@ -66,7 +68,7 @@ The return value of `useMenuState` hook has changed from an object to an array i
 A complete example can be found at https://szhsin.github.io/react-menu#use-menu-state
 
 ## Menu item `active` state removed
-The internal, self-managed [`active` state](https://szhsin.github.io/react-menu-v2/#hover-active) in menu items has been removed to reduce bundle size. The state doesn't offer much value in practice and can be largely replaced by the [`:active` CSS pseudo-class](https://developer.mozilla.org/en-US/docs/Web/CSS/:active).
+The internal, self-managed [`active` state](https://szhsin.github.io/react-menu-v2/#hover-active) in menu items has been removed to reduce bundle size. The state doesn't offer much value in practice and can be largely replaced by the [`:active` CSS pseudo-class](https://developer.mozilla.org/en-US/docs/Web/CSS/:active). The [`hover` state](https://szhsin.github.io/react-menu#hover-item) will keep working as usual and is not going away.
 
 ## `styles` prop removed from all components
 The [`styles` prop](https://szhsin.github.io/react-menu-v2/#styles-prop) (a superset of the plain `style` prop) in all components has been removed to reduce bundle size. The prop doesn't offer much value in practice because inline styles are discouraged for heavy customisations. The `style` prop will still exist on every component and it will be forwarded directly to internal DOM elements without any processing.
