@@ -1,4 +1,5 @@
-**v1 document link**: https://szhsin.github.io/react-menu-v1/
+**v1 document link**: https://szhsin.github.io/react-menu-v1/    
+**v2 document link**: https://szhsin.github.io/react-menu-v2/
 
 ***
 
