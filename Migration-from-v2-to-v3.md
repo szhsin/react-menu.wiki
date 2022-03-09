@@ -7,7 +7,7 @@ React-Menu [v3.0.0](https://github.com/szhsin/react-menu/releases/tag/v3.0.0) is
 React-Menu v3 is compiled using [the new JSX transform](https://reactjs.org/blog/2020/09/22/introducing-the-new-jsx-transform.html) which brings some [performance and bundle size improvements](https://github.com/reactjs/rfcs/blob/createlement-rfc/text/0000-create-element-changes.md). To support the new JSX transform, the minimal React version required is 16.14.0.
 
 ## applyStatics and applyHOC removed
-Keyboard navigation was re-implemented in v3 which makes it a lot easier to create wrapping components or HOC over `MenuItem` and `SubMenu`. As as result of the new implementation, `applyStatics` and `applyHOC` are no longer needed so they were removed from the library exports.
+Keyboard navigation was re-implemented in v3 which makes it a lot easier to create wrapping components or HOC over `MenuItem` and `SubMenu`. As a result of the new implementation, `applyStatics` and `applyHOC` are no longer needed so they were removed from the library exports.
 #### For component wrapping
 ```diff
 import {
@@ -45,7 +45,7 @@ Menu items under a `MenuRadioGroup` had the `type` prop set to 'radio' *automati
 ```
 
 ## Specify `setDownOverflow` on overflowing menu explicitly
-In preview versions, menu automatically set overflow amount down to a child `MenuGroup` which has a `takeOverflow` prop. Staring from v3, a new `setDownOverflow` prop should be specified explicitly on menu.
+In preview versions, menu _automatically_ set overflow amount down to a child `MenuGroup` which has a `takeOverflow` prop. Staring from v3, a new `setDownOverflow` prop should be specified explicitly on menu.
 ```diff
 <Menu     
 + setDownOverflow
