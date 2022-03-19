@@ -6,6 +6,8 @@ React-Menu [v3.0.0](https://github.com/szhsin/react-menu/releases/tag/v3.0.0) is
 ## Update React version to 16.14.0 or higher
 React-Menu v3 is compiled using [the new JSX transform](https://reactjs.org/blog/2020/09/22/introducing-the-new-jsx-transform.html) which brings some [performance and bundle size improvements](https://github.com/reactjs/rfcs/blob/createlement-rfc/text/0000-create-element-changes.md). To support the new JSX transform, the minimal React version required is 16.14.0.
 
+**NOTE**: the code consuming this library can continue to use the old (classic) JSX transform if you choose to do so.
+
 ## applyStatics and applyHOC removed
 Keyboard navigation was re-implemented in v3 which makes it a lot easier to create wrapping components or HOC over `MenuItem` and `SubMenu`. As a result of the new implementation, `applyStatics` and `applyHOC` are no longer needed so they were removed from the library exports.
 #### For component wrapping
@@ -51,7 +53,7 @@ In preview versions, menu _automatically_ set overflow amount down to a child `M
 + setDownOverflow
   overflow="auto">
   <MenuGroup takeOverflow>
-      // many menu items ...
+      // many menu items causing overflow ...
   </MenuGroup>
 </Menu>
 ```
