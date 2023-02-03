@@ -40,14 +40,14 @@ const enhance = (WrappedComponent) => {
 ```
 
 ## Specify type="radio" on radio menu items explicitly
-Menu items under a `MenuRadioGroup` had the `type` prop set to 'radio' *automatically* in preview versions. Staring from v3, `type="radio"` should be explicitly set for a radio menu item.
+Menu items under a `MenuRadioGroup` had the `type` prop set to 'radio' *automatically* in previous versions. Staring from v3, `type="radio"` should be explicitly set for a radio menu item.
 ```diff
 - <MenuItem value="red">Red</MenuItem>
 + <MenuItem value="red" type="radio">Red</MenuItem>
 ```
 
 ## Specify `setDownOverflow` on overflowing menu explicitly
-In preview versions, menu _automatically_ set overflow amount down to a child `MenuGroup` which has a `takeOverflow` prop. Staring from v3, a new `setDownOverflow` prop should be specified explicitly on menu.
+In previous versions, menu _automatically_ set overflow amount down to a child `MenuGroup` which has a `takeOverflow` prop. Staring from v3, a new `setDownOverflow` prop should be specified explicitly on menu.
 ```diff
 <Menu     
 + setDownOverflow
